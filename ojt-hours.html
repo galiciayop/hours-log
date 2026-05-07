@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OJT Hours Log</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen">
+
+<!-- Sidebar Overlay (mobile) -->
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+<!-- ── Sidebar ──────────────────────────────────────────────────────────────── -->
+<aside id="sidebar" class="sidebar">
+
+  <!-- Brand -->
+  <div style="border-bottom:1px solid rgba(191,219,254,0.15);" class="px-5 py-5 flex-shrink-0">
+    <div class="flex items-center gap-2 mb-1">
+      <div style="background:#2563eb;" class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+        </svg>
+      </div>
+      <span class="text-sm font-bold text-white">OJT Hours Tracker</span>
+    </div>
+    <p style="color:rgba(191,219,254,0.5);" class="text-[9px] tracking-widest uppercase">On-the-Job Training</p>
+  </div>
+
+  <!-- Nav -->
+  <nav class="px-3 py-4 flex-shrink-0">
+    <p style="color:rgba(191,219,254,0.35);" class="text-[9px] uppercase tracking-widest px-3 mb-2">Navigation</p>
+    <a style="background:rgba(37,99,235,0.35); color:#bfdbfe;" class="flex items-center gap-3 px-3 py-2.5 rounded-lg mb-0.5 cursor-pointer">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span class="text-xs font-semibold">Hours Log</span>
+    </a>
+    <a style="color:rgba(191,219,254,0.4);" class="flex items-center gap-3 px-3 py-2.5 rounded-lg mb-0.5 cursor-pointer transition-colors hover:text-white">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      <span class="text-xs font-medium">Analytics</span>
+    </a>
+    <a style="color:rgba(191,219,254,0.4);" class="flex items-center gap-3 px-3 py-2.5 rounded-lg mb-0.5 cursor-pointer transition-colors hover:text-white">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+      <span class="text-xs font-medium">Profile</span>
+    </a>
+  </nav>
+
+  <!-- Progress Ring -->
+  <div style="background:rgba(255,255,255,0.06); margin:0 14px 14px; border-radius:16px; padding:16px; border:1px solid rgba(191,219,254,0.12);" class="flex-shrink-0">
+    <p style="color:rgba(191,219,254,0.45);" class="text-[9px] uppercase tracking-widest mb-3">Overall Progress</p>
+    <div class="flex items-center justify-center mb-3">
+      <div class="relative w-24 h-24">
+        <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(191,219,254,0.15)" stroke-width="10"/>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#60a5fa" stroke-width="10"
+            stroke-linecap="round" stroke-dasharray="238.76"
+            id="ringFill" stroke-dashoffset="238.76"
+            style="transition: stroke-dashoffset 0.8s ease"/>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span class="text-lg font-bold text-white" id="pctDisplay">0%</span>
+          <span style="color:rgba(191,219,254,0.45);" class="text-[9px]">done</span>
+        </div>
+      </div>
+    </div>
+    <div class="text-center">
+      <p class="text-2xl font-bold text-white" id="sideTotal">0.00</p>
+      <p style="color:rgba(191,219,254,0.4);" class="text-[10px] mt-0.5">of 486 hours</p>
+      <div id="sideBadge" class="mt-2 flex justify-center"></div>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="px-5 space-y-2.5 mb-4 flex-shrink-0">
+    <div class="flex justify-between"><span style="color:rgba(191,219,254,0.4);" class="text-[11px]">Remaining</span><span class="text-[11px] font-semibold text-white" id="sRem">486.00 hrs</span></div>
+    <div style="background:rgba(191,219,254,0.1); height:1px;"></div>
+    <div class="flex justify-between"><span style="color:rgba(191,219,254,0.4);" class="text-[11px]">Days Logged</span><span class="text-[11px] font-semibold text-white" id="sDays">0</span></div>
+    <div style="background:rgba(191,219,254,0.1); height:1px;"></div>
+    <div class="flex justify-between"><span style="color:rgba(191,219,254,0.4);" class="text-[11px]">Est. Days Left</span><span class="text-[11px] font-semibold text-white" id="sLeft">—</span></div>
+  </div>
+
+  <!-- User -->
+  <div style="border-top:1px solid rgba(191,219,254,0.12);" class="px-4 py-4 mt-auto flex items-center gap-3 flex-shrink-0">
+    <div style="background:linear-gradient(135deg,#2563eb,#1e3a5f);" class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs flex-shrink-0">AJ</div>
+    <div class="min-w-0">
+      <p class="text-xs font-semibold text-white truncate">Andrei Joshua C. Galicia</p>
+      <p style="color:rgba(191,219,254,0.4);" class="text-[10px] truncate">OJT Intern</p>
+    </div>
+  </div>
+</aside>
+
+<!-- ── Main ─────────────────────────────────────────────────────────────────── -->
+<main class="main-content flex-1 flex flex-col min-h-screen" style="margin-left:240px;">
+
+  <!-- Top Bar -->
+  <header style="background:#fff; border-bottom:1px solid #bfdbfe;" class="px-6 py-3.5 flex items-center justify-between sticky top-0 z-10 gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <!-- Hamburger (mobile) -->
+      <button id="menuBtn" class="menu-btn flex-shrink-0">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <div class="min-w-0">
+        <p style="color:#2563eb;" class="text-[9px] uppercase tracking-widest font-bold">On-the-Job Training</p>
+        <h1 style="color:#000;" class="text-base font-bold leading-tight truncate">OJT Hours Log</h1>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 header-right flex-shrink-0">
+      <div class="text-right header-date">
+        <p style="color:#000;" class="text-xs font-semibold" id="todayDate"></p>
+        <p style="color:#2563eb;" class="text-[10px]">Academic Year 2025–2026</p>
+      </div>
+      <div style="background:#bfdbfe; width:1px; height:32px;" class="header-date"></div>
+      <button onclick="exportCSV()" style="border:1px solid #bfdbfe; color:#1e3a5f;" class="flex items-center gap-1.5 text-xs font-semibold bg-transparent hover:bg-blue-50 px-3 py-2 rounded-lg transition-all whitespace-nowrap">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        Export CSV
+      </button>
+      <div class="flex items-center gap-2">
+        <div style="background:linear-gradient(135deg,#2563eb,#1e3a5f);" class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs flex-shrink-0">AJ</div>
+        <div class="hidden sm:block">
+          <p style="color:#000;" class="text-xs font-semibold whitespace-nowrap">Andrei Joshua C. Galicia</p>
+          <p style="color:#2563eb;" class="text-[10px]">Intern</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-pad p-6 flex-1">
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid grid gap-4 mb-5" style="grid-template-columns: repeat(3, 1fr);">
+      <div style="background:#fff; border:1px solid #bfdbfe;" class="rounded-2xl p-5 card-hover">
+        <p style="color:#2563eb;" class="text-[9px] font-bold uppercase tracking-widest mb-2">Total Hours Rendered</p>
+        <p style="color:#000;" class="text-3xl font-bold" id="kpiTotal">0.00</p>
+        <div style="background:#dbeafe;" class="mt-3 w-full rounded-full h-1.5">
+          <div id="kpiBar" style="background:#2563eb; height:6px; border-radius:99px; transition:width 0.7s; width:0%;"></div>
+        </div>
+        <p style="color:#60a5fa;" class="text-[10px] mt-1.5">out of 486.00 hrs required</p>
+      </div>
+      <div style="background:#fff; border:1px solid #bfdbfe;" class="rounded-2xl p-5 card-hover">
+        <p style="color:#2563eb;" class="text-[9px] font-bold uppercase tracking-widest mb-2">Daily Average</p>
+        <p style="color:#000;" class="text-3xl font-bold" id="kpiAvg">—</p>
+        <p style="color:#60a5fa;" class="text-[10px] mt-1">hours per working day</p>
+        <p style="color:#60a5fa;" class="text-[10px] mt-2" id="kpiDaysNote">0 days on record</p>
+      </div>
+      <div style="background:#fff; border:1px solid #bfdbfe;" class="rounded-2xl p-5 card-hover">
+        <p style="color:#2563eb;" class="text-[9px] font-bold uppercase tracking-widest mb-2">Status</p>
+        <div id="kpiStatus" class="mt-1"></div>
+        <p style="color:#60a5fa;" class="text-[10px] mt-3" id="kpiRemNote">486.00 hrs remaining</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div style="background:#fff; border:1px solid #bfdbfe;" class="rounded-2xl mb-5">
+      <div style="border-bottom:1px solid #bfdbfe;" class="px-6 py-4 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p style="color:#000;" class="text-sm font-bold" id="formTitle">Log New Entry</p>
+          <p style="color:#60a5fa;" class="text-xs mt-0.5">Lunch (12:00 PM – 1:00 PM) auto-excluded from net hours.</p>
+        </div>
+        <span style="color:#2563eb; background:#eff6ff; border:1px solid #bfdbfe; white-space:nowrap;" class="text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider flex-shrink-0" id="formBadge">New Record</span>
+      </div>
+      <div class="px-6 py-5">
+        <div class="form-row flex flex-wrap gap-4 items-end">
+          <div class="flex flex-col gap-1.5">
+            <label style="color:#2563eb;" class="text-[11px] font-bold uppercase tracking-wider block">Date</label>
+            <input type="date" id="date" style="border:1px solid #bfdbfe; background:#f0f5ff; color:#000;" class="rounded-xl px-3.5 py-2.5 text-sm transition w-full"/>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label style="color:#2563eb;" class="text-[11px] font-bold uppercase tracking-wider block">Time In</label>
+            <input type="time" id="in" style="border:1px solid #bfdbfe; background:#f0f5ff; color:#000;" class="rounded-xl px-3.5 py-2.5 text-sm transition w-full"/>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label style="color:#2563eb;" class="text-[11px] font-bold uppercase tracking-wider block">Time Out</label>
+            <input type="time" id="out" style="border:1px solid #bfdbfe; background:#f0f5ff; color:#000;" class="rounded-xl px-3.5 py-2.5 text-sm transition w-full"/>
+          </div>
+          <div class="flex gap-2 items-end">
+            <button onclick="save()" id="saveBtn" style="background:#2563eb; color:#fff;" class="hover:opacity-90 active:scale-95 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap">
+              Submit Entry
+            </button>
+            <button onclick="cancelEdit()" id="cancelBtn" style="border:1px solid #bfdbfe; color:#1e3a5f;" class="hidden hover:bg-blue-50 px-4 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap">
+              Cancel
+            </button>
+          </div>
+        </div>
+        <p id="err" class="text-red-600 text-xs mt-3 min-h-[16px] font-medium"></p>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div style="background:#fff; border:1px solid #bfdbfe;" class="rounded-2xl overflow-hidden">
+      <div style="border-bottom:1px solid #bfdbfe;" class="px-6 py-4 flex items-center justify-between gap-3">
+        <div>
+          <p style="color:#000;" class="text-sm font-bold">Attendance Records</p>
+          <p style="color:#60a5fa;" class="text-xs mt-0.5">All time entries — sorted by most recent</p>
+        </div>
+        <span style="color:#1e3a5f; background:#eff6ff; white-space:nowrap;" class="text-xs font-semibold px-3 py-1.5 rounded-lg flex-shrink-0" id="entryCount">0 records</span>
+      </div>
+      <div class="table-wrap">
+        <table style="width:100%; font-size:14px; min-width:520px;">
+          <thead>
+            <tr style="background:#f0f5ff; border-bottom:1px solid #bfdbfe;">
+              <th style="color:#2563eb; text-align:left; padding:10px 16px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">#</th>
+              <th style="color:#2563eb; text-align:left; padding:10px 16px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">Date</th>
+              <th style="color:#2563eb; text-align:left; padding:10px 16px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">Day</th>
+              <th style="color:#2563eb; text-align:left; padding:10px 16px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">Time In</th>
+              <th style="color:#2563eb; text-align:left; padding:10px 16px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">Time Out</th>
+              <th style="color:#2563eb; text-align:left; padding:10px 16px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">Net Hours</th>
+              <th style="color:#2563eb; text-align:left; padding:10px 16px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">Type</th>
+              <th style="padding:10px 16px;"></th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="8" style="text-align:center; padding:64px 0;">
+              <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+                <svg width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="#93c5fd" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                <p style="color:#1e3a5f; font-size:14px; font-weight:500;">No records found</p>
+                <p style="color:#93c5fd; font-size:12px;">Submit your first entry using the form above</p>
+              </div>
+            </td></tr>
+          </tbody>
+          <tfoot id="tfoot" class="hidden">
+            <tr style="border-top:2px solid #bfdbfe; background:#f0f5ff;">
+              <td colspan="5" style="color:#2563eb; padding:14px 16px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">Total Rendered Hours</td>
+              <td style="color:#000; padding:14px 16px; font-size:14px; font-weight:700;" id="total">0.00 hrs</td>
+              <td colspan="2"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="border-top:1px solid #bfdbfe; background:#fff;" class="px-6 py-3 flex items-center justify-between gap-3 flex-wrap">
+    <p style="color:#60a5fa;" class="text-xs">OJT Hours Tracker</p>
+    <p style="color:#60a5fa;" class="text-xs">Data stored locally · <span style="color:#2563eb; cursor:pointer;" class="hover:underline" onclick="exportCSV()">Export CSV</span></p>
+  </footer>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>

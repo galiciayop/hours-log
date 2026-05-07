@@ -1,0 +1,148 @@
+/* ── Reset & Font ─────────────────────────────────────────────────────────── */
+* {
+  font-family: 'Inter', system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+/* ── Color Tokens ─────────────────────────────────────────────────────────── */
+:root {
+  --blue-dark:   #1e3a5f;
+  --blue-mid:    #2563eb;
+  --blue-light:  #dbeafe;
+  --blue-xlight: #eff6ff;
+  --border:      #bfdbfe;
+  --bg:          #f0f5ff;
+  --surface:     #ffffff;
+  --text:        #000000;
+  --text-muted:  #1e3a5f;
+  --text-subtle: #60a5fa;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ── Sidebar ──────────────────────────────────────────────────────────────── */
+.sidebar {
+  width: 240px;
+  background: var(--blue-dark);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  z-index: 40;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 39;
+}
+
+/* Mobile: hide sidebar off-screen */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-overlay.open {
+    display: block;
+  }
+  .main-content {
+    margin-left: 0 !important;
+  }
+  .menu-btn {
+    display: flex !important;
+  }
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .form-row {
+    flex-direction: column !important;
+  }
+  .form-row > div,
+  .form-row input {
+    width: 100% !important;
+  }
+  .header-right {
+    gap: 10px !important;
+  }
+  .header-date { display: none !important; }
+  .table-wrap { overflow-x: auto; }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .page-pad {
+    padding: 1rem !important;
+  }
+}
+
+/* ── Menu button (mobile only) ────────────────────────────────────────────── */
+.menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--blue-mid);
+}
+
+/* ── Table rows ───────────────────────────────────────────────────────────── */
+.row-hover:hover {
+  background: var(--blue-xlight);
+}
+.row-hover:hover .action-btns {
+  opacity: 1;
+}
+.action-btns {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+@media (max-width: 768px) {
+  .action-btns { opacity: 1; }
+}
+tr.editing {
+  background: var(--blue-light) !important;
+}
+
+/* ── Inputs ───────────────────────────────────────────────────────────────── */
+input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  border-color: var(--blue-mid) !important;
+}
+
+/* ── Achievement banner pop ───────────────────────────────────────────────── */
+.badge-pop {
+  animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* ── Card hover lift ──────────────────────────────────────────────────────── */
+.card-hover {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.1);
+}
